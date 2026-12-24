@@ -1,0 +1,48 @@
+@font-face { font-family: "Pretendard"; font-weight: 400; font-display: swap; src: url(/fonts/Pretendard-Regular.subset.woff2) format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-display: swap; src: url(/fonts/Pretendard-Medium.subset.woff2) format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-display: swap; src: url(/fonts/Pretendard-SemiBold.subset.woff2) format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url(/fonts/Pretendard-Bold.subset.woff2) format("woff2"); }
+
+/* 디자인 토큰 — 모든 화면이 이 값만 사용한다 */
+:root {
+  --bg: #0b1018;
+  --sidebar: #101722;
+  --panel: #151d29;
+  --panel-raised: #1a2331;
+  --panel-sunken: #111823;
+  --border: #293444;
+  --border-strong: #3a475a;
+  --grid-line: #1d2735;
+
+  --text: #e7edf5;
+  --text-2: #93a2b5;
+  --text-3: #6f7d90;
+
+  --accent: #4c96da;
+  --accent-soft: rgba(76, 150, 218, 0.14);
+  --ok: #35b985;
+  --ok-soft: rgba(53, 185, 133, 0.13);
+  --warn: #e2aa4a;
+  --warn-soft: rgba(226, 170, 74, 0.14);
+  --bad: #d96565;
+  --bad-soft: rgba(217, 101, 101, 0.14);
+  --stale: #8592a3;
+  --stale-soft: rgba(133, 146, 163, 0.14);
+
+  --font: "Inter", "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --fs-title: 22px;
+  --fs-panel: 14px;
+  --fs-body: 13px;
+  --fs-small: 12px;
+  --fs-min: 11px;
+  --fs-kpi: 30px;
+
+  --r-card: 8px;
+  --r-ctl: 6px;
+  --gap: 12px;
+  --pad: 16px;
+  --sidebar-w: 216px;
+  --topbar-h: 54px;
+}

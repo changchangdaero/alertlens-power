@@ -1,0 +1,94 @@
+{
+  "title": "전력설비 통합 관제",
+  "org": "전력설비 감시 테스트베드",
+  "listen": "127.0.0.1:8080",
+
+  "prometheus_url": "http://127.0.0.1:19090",
+  "alertmanager_url": "http://127.0.0.1:19093",
+  "recorder_url": "http://127.0.0.1:15001/log",
+
+  "prometheus_public_url": "",
+  "alertmanager_public_url": "",
+  "grafana_url": "http://127.0.0.1:13000",
+
+  "reports_dir": "data/reports",
+  "state_dir": "data/state",
+  "poll_seconds": 10,
+
+  "sites": {
+    "A": { "name": "A동 전기실" },
+    "B": { "name": "B동 전기실" }
+  },
+
+  "receivers": {
+    "electrical-A": "A동 전기안전관리자",
+    "electrical-B": "B동 전기안전관리자",
+    "facility": "시설관리팀",
+    "central-IT": "중앙 IT 관제"
+  },
+
+  "label_aliases": {
+    "site": ["exported_site", "location"],
+    "team": ["exported_team"]
+  },
+
+  "families": {
+    "panel": {
+      "name": "분전반",
+      "alert": "PanelOverload",
+      "id_labels": ["equipment_id"],
+      "sub_label": "phase",
+      "value": "100 * panel_current_amperes / on (equipment_id, phase) group_left () panel_rated_current_amperes",
+      "presence": "panel_current_amperes",
+      "extra": {
+        "current_a": "panel_current_amperes",
+        "rated_a": "panel_rated_current_amperes"
+      },
+      "unit": "%",
+      "metric_name": "부하율",
+      "threshold": { "op": ">", "value": 90, "severity": "warning" }
+    },
+    "pdu": {
+      "name": "PDU",
+      "alert": "PduOverCurrent",
+      "id_labels": ["instance"],
+      "value": "100 * pdu_output_current_amperes / pdu_rated_current_amperes",
+      "presence": "pdu_output_current_amperes",
+      "extra": {
+        "current_a": "pdu_output_current_amperes",
+        "rated_a": "pdu_rated_current_amperes"
+      },
+      "unit": "%",
+      "metric_name": "부하율",
+      "threshold": { "op": ">", "value": 85, "severity": "warning" }
+    },
+    "ups": {
+      "name": "UPS",
+      "alert": "UpsBatteryLow",
+      "id_labels": ["equipment_id"],
+      "value": "ups_battery_charge_percent",
+      "presence": "ups_battery_charge_percent",
+      "extra": {},
+      "unit": "%",
+      "metric_name": "배터리 잔량",
+      "threshold": { "op": "<", "value": 20, "severity": "critical" }
+    }
+  },
+
+  "owners": [
+    { "family": "panel", "site": "A", "receiver": "electrical-A" },
+    { "family": "panel", "site": "B", "receiver": "electrical-B" },
+    { "family": "ups",   "site": "A", "receiver": "electrical-A" },
+    { "family": "ups",   "site": "B", "receiver": "electrical-B" },
+    { "family": "pdu",                "receiver": "facility" }
+  ],
+
+  "group_by": ["alertname", "site"],
+
+  "report_titles": {
+    "s1": "S1 분전반 라벨 정비 후 과부하 경보 소멸",
+    "s2": "S2 UPS honor_labels 전환에 따른 수신처 변경",
+    "s3": "S3 전송 직전 site 삭제에 따른 알림 묶음 병합",
+    "s4": "S4 PDU instance 대입 누락에 따른 설비 식별 손실"
+  }
+}

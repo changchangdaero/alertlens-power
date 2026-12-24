@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><title>S3 drop site before send</title><style>
+body{font-family:Segoe UI,Arial,'Malgun Gothic',sans-serif;font-size:13px;margin:18px 24px;color:#222;max-width:1200px}
+h1{font-size:18px;margin:0 0 4px} h2{font-size:15px;margin:22px 0 6px;border-bottom:1px solid #ccc;padding-bottom:3px}
+h3{font-size:13px;margin:12px 0 4px}
+table{border-collapse:collapse;width:100%;margin:4px 0 8px} th,td{border:1px solid #ccc;padding:3px 6px;text-align:left;vertical-align:top}
+th{background:#f0f0f0;font-weight:600} tr.chg td{background:#fff7e0}
+pre{background:#f6f6f6;border:1px solid #ddd;padding:8px;font-size:12px;overflow:auto}
+.add{color:#1a7f37}.del{color:#cf222e} .muted{color:#666;font-size:12px}
+.pipe{font-family:Consolas,monospace;font-size:12.5px;margin:4px 0} .pipe b{color:#cf222e}
+.v{font-weight:600;margin-right:8px} .v.red{color:#cf222e} .v.gray{color:#666} .v.ok{color:#1a7f37}
+</style></head><body>
+<h1>AlertLens report: S3 drop site before send</h1><div class='muted'>before s3_before (2026-11-19T18:51:38) · after s3_after (2026-11-19T18:56:39) · expectations: expectations.yml</div>
+<p>changed rules: 3 / 3 · defect candidates: 1 · first observed stage: 보내기 직전</p>
+<h2>config diff</h2><pre><span class=''>--- before/prometheus.yml</span>
+<span class=''>+++ after/prometheus.yml</span>
+<span class=''>@@ -12,4 +12,7 @@</span>
+<span class=''>     - static_configs:</span>
+<span class=''>         - targets: [alertmanager:9093]</span>
+<span class='add'>+  alert_relabel_configs:</span>
+<span class='add'>+    - regex: site</span>
+<span class='add'>+      action: labeldrop</span>
+<span class=''> </span>
+<span class=''> scrape_configs:</span></pre>
+<div><h2>PanelOverload <span class='muted'>· 연결 키: alertname + equipment_id, phase · 대상 변화 1→1</span></h2>
+<div class='muted'>규칙: <code>panel_current_amperes{site=&quot;A&quot;} / on (equipment_id, phase) group_left () panel_rated_current_amperes &gt; 0.9</code></div>
+<div class='pipe'>stage: 수집 → 규칙 → <b>[보내기 직전]</b> → 묶기 → 보내기</div>
+<div class='muted'>[ ] = 차이가 처음 관측된 단계 (원인 확정 아님)</div>
+<h3>판정</h3><span class='v ok'>기대 조건 충족</span>
+<h3>① 원본 시계열 (규칙 선택자별, 참조 라벨 분포)</h3><table><tr><th>선택자</th><th>전 개수</th><th>후 개수</th><th>변경 전 분포</th><th>변경 후 분포</th></tr>
+<tr class=''><td><code>panel_current_amperes{site=&quot;A&quot;}</code></td><td>3</td><td>3</td><td>{&quot;equipment_id&quot;: {&quot;PNL-A1&quot;: 3}, &quot;instance&quot;: {&quot;power-sim:8900&quot;: 3}, &quot;phase&quot;: {&quot;L1&quot;: 1, &quot;L2&quot;: 1, &quot;L3&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 3}, &quot;team&quot;: {&quot;electrical-A&quot;: 3}}</td><td>{&quot;equipment_id&quot;: {&quot;PNL-A1&quot;: 3}, &quot;instance&quot;: {&quot;power-sim:8900&quot;: 3}, &quot;phase&quot;: {&quot;L1&quot;: 1, &quot;L2&quot;: 1, &quot;L3&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 3}, &quot;team&quot;: {&quot;electrical-A&quot;: 3}}</td></tr>
+<tr class=''><td><code>panel_rated_current_amperes</code></td><td>4</td><td>4</td><td>{&quot;equipment_id&quot;: {&quot;PNL-A1&quot;: 3, &quot;PNL-B1&quot;: 1}, &quot;instance&quot;: {&quot;power-sim:8900&quot;: 4}, &quot;phase&quot;: {&quot;L1&quot;: 2, &quot;L2&quot;: 1, &quot;L3&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 3, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;electrical-A&quot;: 3, &quot;electrical-B&quot;: 1}}</td><td>{&quot;equipment_id&quot;: {&quot;PNL-A1&quot;: 3, &quot;PNL-B1&quot;: 1}, &quot;instance&quot;: {&quot;power-sim:8900&quot;: 4}, &quot;phase&quot;: {&quot;L1&quot;: 2, &quot;L2&quot;: 1, &quot;L3&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 3, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;electrical-A&quot;: 3, &quot;electrical-B&quot;: 1}}</td></tr>
+</table><h3>② Prometheus 경보 → ③ Alertmanager 수신 경보 (연결 결과)</h3><table><tr><th>대상</th><th>변경 전 라벨 / 수신처</th><th>변경 후 라벨 / 수신처</th></tr>
+<tr class='chg'><td>PNL-A1/L1</td><td>alertname=PanelOverload, equipment_id=PNL-A1, instance=power-sim:8900, job=panel, phase=L1, severity=warning, site=A, team=electrical-A <br/>→ <b>electrical-A</b></td><td>alertname=PanelOverload, equipment_id=PNL-A1, instance=power-sim:8900, job=panel, phase=L1, severity=warning, team=electrical-A <br/>→ <b>electrical-A</b></td></tr>
+</table><h3>④ 묶기 (설정의 group_by로 예측) · ⑤ 보내기 (기록기 실제 수신)</h3><table><tr><th>구분</th><th>변경 전</th><th>변경 후</th></tr>
+<tr class='chg'><td>예측 묶음 (수신처 | 묶음 기준)</td><td>electrical-A | alertname=PanelOverload,site=A : PNL-A1/L1</td><td>electrical-A | alertname=PanelOverload,site= : PNL-A1/L1</td></tr>
+<tr><td>실제 수신 기록 (최근 100초)</td><td>electrical-A | alertname=PanelOverload,site=A : 경보 1건 (2026-11-19T09:50:58Z)</td><td>electrical-A | alertname=PanelOverload : 경보 1건 (2026-11-19T09:56:22Z)</td></tr></table></div>
+<div><h2>PduOverCurrent <span class='muted'>· 연결 키: alertname + instance · 대상 변화 1→1 ×2</span></h2>
+<div class='muted'>규칙: <code>pdu_output_current_amperes / pdu_rated_current_amperes &gt; 0.85</code></div>
+<div class='pipe'>stage: 수집 → 규칙 → <b>[보내기 직전]</b> → 묶기 → 보내기</div>
+<div class='muted'>[ ] = 차이가 처음 관측된 단계 (원인 확정 아님)</div>
+<h3>판정</h3><span class='v red'>묶음 병합</span>
+<ul><li>서로 다른 site(A, B)의 경보가 한 알림 묶음으로 합쳐짐: facility | alertname=PduOverCurrent,site=</li></ul>
+<h3>① 원본 시계열 (규칙 선택자별, 참조 라벨 분포)</h3><table><tr><th>선택자</th><th>전 개수</th><th>후 개수</th><th>변경 전 분포</th><th>변경 후 분포</th></tr>
+<tr class=''><td><code>pdu_output_current_amperes</code></td><td>3</td><td>3</td><td>{&quot;instance&quot;: {&quot;pdu-a1&quot;: 1, &quot;pdu-a2&quot;: 1, &quot;pdu-b1&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 2, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;facility&quot;: 3}}</td><td>{&quot;instance&quot;: {&quot;pdu-a1&quot;: 1, &quot;pdu-a2&quot;: 1, &quot;pdu-b1&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 2, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;facility&quot;: 3}}</td></tr>
+<tr class=''><td><code>pdu_rated_current_amperes</code></td><td>3</td><td>3</td><td>{&quot;instance&quot;: {&quot;pdu-a1&quot;: 1, &quot;pdu-a2&quot;: 1, &quot;pdu-b1&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 2, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;facility&quot;: 3}}</td><td>{&quot;instance&quot;: {&quot;pdu-a1&quot;: 1, &quot;pdu-a2&quot;: 1, &quot;pdu-b1&quot;: 1}, &quot;site&quot;: {&quot;A&quot;: 2, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;facility&quot;: 3}}</td></tr>
+</table><h3>② Prometheus 경보 → ③ Alertmanager 수신 경보 (연결 결과)</h3><table><tr><th>대상</th><th>변경 전 라벨 / 수신처</th><th>변경 후 라벨 / 수신처</th></tr>
+<tr class='chg'><td>pdu-a1</td><td>alertname=PduOverCurrent, instance=pdu-a1, job=pdu, severity=warning, site=A, team=facility <br/>→ <b>facility</b></td><td>alertname=PduOverCurrent, instance=pdu-a1, job=pdu, severity=warning, team=facility <br/>→ <b>facility</b></td></tr>
+<tr class='chg'><td>pdu-b1</td><td>alertname=PduOverCurrent, instance=pdu-b1, job=pdu, severity=warning, site=B, team=facility <br/>→ <b>facility</b></td><td>alertname=PduOverCurrent, instance=pdu-b1, job=pdu, severity=warning, team=facility <br/>→ <b>facility</b></td></tr>
+</table><h3>④ 묶기 (설정의 group_by로 예측) · ⑤ 보내기 (기록기 실제 수신)</h3><table><tr><th>구분</th><th>변경 전</th><th>변경 후</th></tr>
+<tr class='chg'><td>예측 묶음 (수신처 | 묶음 기준)</td><td>facility | alertname=PduOverCurrent,site=A : pdu-a1<br/>facility | alertname=PduOverCurrent,site=B : pdu-b1</td><td>facility | alertname=PduOverCurrent,site= : pdu-a1, pdu-b1</td></tr>
+<tr><td>실제 수신 기록 (최근 100초)</td><td>facility | alertname=PduOverCurrent,site=A : 경보 1건 (2026-11-19T09:51:08Z)<br/>facility | alertname=PduOverCurrent,site=B : 경보 1건 (2026-11-19T09:50:52Z)</td><td>facility | alertname=PduOverCurrent : 경보 2건 (2026-11-19T09:55:51Z)</td></tr></table></div>
+<div><h2>UpsBatteryLow <span class='muted'>· 연결 키: alertname + equipment_id · 대상 변화 1→1</span></h2>
+<div class='muted'>규칙: <code>ups_battery_charge_percent &lt; 20</code></div>
+<div class='pipe'>stage: 수집 → 규칙 → <b>[보내기 직전]</b> → 묶기 → 보내기</div>
+<div class='muted'>[ ] = 차이가 처음 관측된 단계 (원인 확정 아님)</div>
+<h3>판정</h3><span class='v ok'>기대 조건 충족</span>
+<h3>① 원본 시계열 (규칙 선택자별, 참조 라벨 분포)</h3><table><tr><th>선택자</th><th>전 개수</th><th>후 개수</th><th>변경 전 분포</th><th>변경 후 분포</th></tr>
+<tr class=''><td><code>ups_battery_charge_percent</code></td><td>2</td><td>2</td><td>{&quot;equipment_id&quot;: {&quot;UPS-A1&quot;: 1, &quot;UPS-B1&quot;: 1}, &quot;instance&quot;: {&quot;power-sim:8900&quot;: 2}, &quot;site&quot;: {&quot;A&quot;: 1, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;electrical-A&quot;: 1, &quot;electrical-B&quot;: 1}}</td><td>{&quot;equipment_id&quot;: {&quot;UPS-A1&quot;: 1, &quot;UPS-B1&quot;: 1}, &quot;instance&quot;: {&quot;power-sim:8900&quot;: 2}, &quot;site&quot;: {&quot;A&quot;: 1, &quot;B&quot;: 1}, &quot;team&quot;: {&quot;electrical-A&quot;: 1, &quot;electrical-B&quot;: 1}}</td></tr>
+</table><h3>② Prometheus 경보 → ③ Alertmanager 수신 경보 (연결 결과)</h3><table><tr><th>대상</th><th>변경 전 라벨 / 수신처</th><th>변경 후 라벨 / 수신처</th></tr>
+<tr class='chg'><td>UPS-A1</td><td>alertname=UpsBatteryLow, equipment_id=UPS-A1, instance=power-sim:8900, job=ups, severity=critical, site=A, team=electrical-A <br/>→ <b>electrical-A</b></td><td>alertname=UpsBatteryLow, equipment_id=UPS-A1, instance=power-sim:8900, job=ups, severity=critical, team=electrical-A <br/>→ <b>electrical-A</b></td></tr>
+</table><h3>④ 묶기 (설정의 group_by로 예측) · ⑤ 보내기 (기록기 실제 수신)</h3><table><tr><th>구분</th><th>변경 전</th><th>변경 후</th></tr>
+<tr class='chg'><td>예측 묶음 (수신처 | 묶음 기준)</td><td>electrical-A | alertname=UpsBatteryLow,site=A : UPS-A1</td><td>electrical-A | alertname=UpsBatteryLow,site= : UPS-A1</td></tr>
+<tr><td>실제 수신 기록 (최근 100초)</td><td>electrical-A | alertname=UpsBatteryLow,site=A : 경보 1건 (2026-11-19T09:51:29Z)</td><td>electrical-A | alertname=UpsBatteryLow : 경보 1건 (2026-11-19T09:56:22Z)</td></tr></table></div>
+<p class='muted'>alertlens 0.1 · deterministic diff only (LLM intent inference not included)</p></body></html>

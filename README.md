@@ -53,6 +53,14 @@ config diff (prometheus.yml):
 
 전체 결과는 [alertlens/reports](alertlens/reports)에 있습니다.
 
+## 웹 대시보드
+
+장비 상태와 경보, 경보를 받은 팀을 한 화면에서 봅니다. 앞의 실험 결과도 변경 전과 후로 나눠 볼 수 있습니다.
+
+![웹 대시보드](images/console.png)
+
+모의 장비의 값을 보여 주는 화면입니다. 화면 중 DEMO라고 표시된 LLM 보조 판정은 예시 데이터이며, 실제로 구현한 기능이 아닙니다.
+
 ## 실행 방법
 
 Docker와 Python 3이 필요합니다.
@@ -76,6 +84,13 @@ cd alertlens
 python run_scenario.py s2
 ```
 
+웹 대시보드는 아래처럼 실행하고 http://127.0.0.1:8080 으로 접속합니다.
+
+```
+cd console
+python server.py
+```
+
 저장된 실험 데이터로 비교만 해 볼 수도 있습니다. 이때는 Docker가 필요 없습니다.
 
 ```
@@ -89,6 +104,7 @@ python alertlens.py diff s2_before s2_after --title "s2" --out reports/test.html
 |---|---|
 | `alertlens/` | 비교 프로그램, 실험 데이터, 결과 보고서 |
 | `alertlens/expectations.yml` | 어떤 경보를 어느 팀이 받아야 하는지 사람이 적어 둔 기준 |
+| `console/` | 웹 대시보드 (서버는 Python, 화면은 React와 TypeScript) |
 | `services/` | 모의 장비와 수신 기록기 |
 | `prometheus/`, `alertmanager/`, `grafana/` | 감시 도구 설정 |
 | `prometheus/scenarios/` | 실험별 설정 파일 |
