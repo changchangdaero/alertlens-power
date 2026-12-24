@@ -12,15 +12,9 @@
 
 ## 구성
 
-```mermaid
-flowchart LR
-    A["모의 장비<br>값을 흉내 냄"] --> B["Prometheus<br>값 수집, 경보 판단"]
-    B --> C["Alertmanager<br>받을 팀 결정"]
-    C --> D["수신 기록기<br>받은 팀 기록"]
-    E["AlertLens<br>변경 전과 후를 비교"] -.-> B
-    E -.-> C
-    E -.-> D
-```
+![경보가 전달되는 순서와 AlertLens가 확인하는 곳](images/flow.png)
+
+실선은 경보가 전달되는 순서, 점선은 AlertLens가 확인하는 곳입니다.
 
 AlertLens는 각 단계의 상태를 저장해 두고 변경 전과 후를 비교합니다. 경보는 실제 메신저로 보내지 않고 기록기에만 남깁니다.
 
