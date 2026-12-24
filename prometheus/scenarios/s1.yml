@@ -1,0 +1,54 @@
+# S1: 분전반 수집 라벨 정비 (site -> location). 규칙 선택자는 그대로
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: power-lab
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: [alertmanager:9093]
+
+scrape_configs:
+  # UPS: 설비가 소속 팀(team)을 스스로 적어 게시한다. 수집 설정은 수집 관리 조직을 같은 이름 team으로 붙인다.
+  - job_name: ups
+    metrics_path: /metrics/ups
+    honor_labels: true
+    static_configs:
+      - targets: [power-sim:8900]
+        labels: {team: central-IT}
+
+  # 분전반: 상별 전류와 정격전류
+  - job_name: panel
+    metrics_path: /metrics/panel
+    static_configs:
+      - targets: [power-sim:8900]
+    metric_relabel_configs:   # 변경: site 라벨 이름을 location으로 정비
+      - source_labels: [site]
+        target_label: location
+      - regex: site
+        action: labeldrop
+
+  # PDU: SNMP exporter와 같은 multi-target 방식. 장비 주소를 target 매개변수로 넘긴다.
+  - job_name: pdu
+    metrics_path: /snmp
+    static_configs:
+      - targets: [pdu-a1, pdu-a2]
+        labels: {site: A, team: facility}
+      - targets: [pdu-b1]
+        labels: {site: B, team: facility}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: power-sim:8900
+
+  - job_name: recorder
+    static_configs:
+      - targets: [recorder:5001]

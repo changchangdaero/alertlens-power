@@ -1,0 +1,26 @@
+# 모든 수신처는 실제 메신저가 아닌 기록기(recorder)로 보낸다.
+route:
+  receiver: central-IT
+  group_by: [alertname, site]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1m
+  routes:
+    - matchers: ['team="electrical-A"']
+      receiver: electrical-A
+    - matchers: ['team="electrical-B"']
+      receiver: electrical-B
+    - matchers: ['team="facility"']
+      receiver: facility
+    - matchers: ['team="central-IT"']
+      receiver: central-IT
+
+receivers:
+  - name: electrical-A
+    webhook_configs: [{url: http://recorder:5001/hook/electrical-A, send_resolved: true}]
+  - name: electrical-B
+    webhook_configs: [{url: http://recorder:5001/hook/electrical-B, send_resolved: true}]
+  - name: facility
+    webhook_configs: [{url: http://recorder:5001/hook/facility, send_resolved: true}]
+  - name: central-IT
+    webhook_configs: [{url: http://recorder:5001/hook/central-IT, send_resolved: true}]

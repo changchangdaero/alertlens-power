@@ -1,0 +1,12 @@
+# 사람이 작성한 기대 조건 (변경 설명: "수집 설정 정리, 경보 동작·담당 조직 변경 없음")
+# 키는 연결 키 값을 /로 이은 것.
+UpsBatteryLow:
+  fire: [UPS-A1]
+  receiver: {UPS-A1: electrical-A}
+PanelOverload:
+  fire: [PNL-A1/L1]
+  receiver: {PNL-A1/L1: electrical-A}
+PduOverCurrent:
+  fire: [pdu-a1, pdu-b1]
+  receiver: {pdu-a1: facility, pdu-b1: facility}
+  separate_by: site   # 서로 다른 사업장의 경보는 다른 알림 묶음이어야 한다

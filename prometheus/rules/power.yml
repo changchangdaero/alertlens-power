@@ -1,0 +1,27 @@
+groups:
+  - name: power
+    rules:
+      # A사업장 분전반의 상별 부하율 (전류 / 정격전류)
+      - alert: PanelOverload
+        expr: panel_current_amperes{site="A"} / on(equipment_id, phase) group_left panel_rated_current_amperes > 0.9
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "분전반 {{ $labels.equipment_id }} {{ $labels.phase }}상 부하율 90% 초과"
+          owner: "A사업장 전기팀"
+
+      - alert: UpsBatteryLow
+        expr: ups_battery_charge_percent < 20
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "UPS {{ $labels.equipment_id }} 배터리 잔량 20% 미만"
+          owner: "해당 사업장 전기팀"
+
+      - alert: PduOverCurrent
+        expr: pdu_output_current_amperes / pdu_rated_current_amperes > 0.85
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "PDU {{ $labels.instance }} 출력 전류 85% 초과"
+          owner: "설비팀 (사업장별 분리 수신)"

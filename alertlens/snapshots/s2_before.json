@@ -1,0 +1,468 @@
+{
+ "name": "s2_before",
+ "taken_at": "2026-11-19T18:28:28",
+ "rules": [
+  {
+   "name": "PanelOverload",
+   "query": "panel_current_amperes{site=\"A\"} / on (equipment_id, phase) group_left () panel_rated_current_amperes > 0.9",
+   "labels": {
+    "severity": "warning"
+   },
+   "selectors": {
+    "panel_current_amperes{site=\"A\"}": [
+     {
+      "__name__": "panel_current_amperes",
+      "equipment_id": "PNL-A1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L1",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     {
+      "__name__": "panel_current_amperes",
+      "equipment_id": "PNL-A1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L2",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     {
+      "__name__": "panel_current_amperes",
+      "equipment_id": "PNL-A1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L3",
+      "site": "A",
+      "team": "electrical-A"
+     }
+    ],
+    "panel_rated_current_amperes": [
+     {
+      "__name__": "panel_rated_current_amperes",
+      "equipment_id": "PNL-A1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L1",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     {
+      "__name__": "panel_rated_current_amperes",
+      "equipment_id": "PNL-A1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L2",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     {
+      "__name__": "panel_rated_current_amperes",
+      "equipment_id": "PNL-A1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L3",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     {
+      "__name__": "panel_rated_current_amperes",
+      "equipment_id": "PNL-B1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L1",
+      "site": "B",
+      "team": "electrical-B"
+     }
+    ]
+   }
+  },
+  {
+   "name": "UpsBatteryLow",
+   "query": "ups_battery_charge_percent < 20",
+   "labels": {
+    "severity": "critical"
+   },
+   "selectors": {
+    "ups_battery_charge_percent": [
+     {
+      "__name__": "ups_battery_charge_percent",
+      "equipment_id": "UPS-A1",
+      "instance": "power-sim:8900",
+      "job": "ups",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     {
+      "__name__": "ups_battery_charge_percent",
+      "equipment_id": "UPS-B1",
+      "instance": "power-sim:8900",
+      "job": "ups",
+      "site": "B",
+      "team": "electrical-B"
+     }
+    ]
+   }
+  },
+  {
+   "name": "PduOverCurrent",
+   "query": "pdu_output_current_amperes / pdu_rated_current_amperes > 0.85",
+   "labels": {
+    "severity": "warning"
+   },
+   "selectors": {
+    "pdu_output_current_amperes": [
+     {
+      "__name__": "pdu_output_current_amperes",
+      "instance": "pdu-b1",
+      "job": "pdu",
+      "site": "B",
+      "team": "facility"
+     },
+     {
+      "__name__": "pdu_output_current_amperes",
+      "instance": "pdu-a2",
+      "job": "pdu",
+      "site": "A",
+      "team": "facility"
+     },
+     {
+      "__name__": "pdu_output_current_amperes",
+      "instance": "pdu-a1",
+      "job": "pdu",
+      "site": "A",
+      "team": "facility"
+     }
+    ],
+    "pdu_rated_current_amperes": [
+     {
+      "__name__": "pdu_rated_current_amperes",
+      "instance": "pdu-b1",
+      "job": "pdu",
+      "site": "B",
+      "team": "facility"
+     },
+     {
+      "__name__": "pdu_rated_current_amperes",
+      "instance": "pdu-a2",
+      "job": "pdu",
+      "site": "A",
+      "team": "facility"
+     },
+     {
+      "__name__": "pdu_rated_current_amperes",
+      "instance": "pdu-a1",
+      "job": "pdu",
+      "site": "A",
+      "team": "facility"
+     }
+    ]
+   }
+  }
+ ],
+ "prom_alerts": [
+  {
+   "labels": {
+    "alertname": "PanelOverload",
+    "equipment_id": "PNL-A1",
+    "instance": "power-sim:8900",
+    "job": "panel",
+    "phase": "L1",
+    "severity": "warning",
+    "site": "A",
+    "team": "electrical-A"
+   },
+   "annotations": {
+    "owner": "A사업장 전기팀",
+    "summary": "분전반 PNL-A1 L1상 부하율 90% 초과"
+   },
+   "state": "firing",
+   "activeAt": "2026-11-19T09:22:43.848728169Z",
+   "value": "9.481e-01"
+  },
+  {
+   "labels": {
+    "alertname": "UpsBatteryLow",
+    "equipment_id": "UPS-A1",
+    "instance": "power-sim:8900",
+    "job": "ups",
+    "severity": "critical",
+    "site": "A",
+    "team": "electrical-A"
+   },
+   "annotations": {
+    "owner": "해당 사업장 전기팀",
+    "summary": "UPS UPS-A1 배터리 잔량 20% 미만"
+   },
+   "state": "firing",
+   "activeAt": "2026-11-19T09:21:13.848728169Z",
+   "value": "1.475e+01"
+  },
+  {
+   "labels": {
+    "alertname": "PduOverCurrent",
+    "instance": "pdu-a1",
+    "job": "pdu",
+    "severity": "warning",
+    "site": "A",
+    "team": "facility"
+   },
+   "annotations": {
+    "owner": "설비팀 (사업장별 분리 수신)",
+    "summary": "PDU pdu-a1 출력 전류 85% 초과"
+   },
+   "state": "firing",
+   "activeAt": "2026-11-19T09:21:13.848728169Z",
+   "value": "9.0375e-01"
+  },
+  {
+   "labels": {
+    "alertname": "PduOverCurrent",
+    "instance": "pdu-b1",
+    "job": "pdu",
+    "severity": "warning",
+    "site": "B",
+    "team": "facility"
+   },
+   "annotations": {
+    "owner": "설비팀 (사업장별 분리 수신)",
+    "summary": "PDU pdu-b1 출력 전류 85% 초과"
+   },
+   "state": "firing",
+   "activeAt": "2026-11-19T09:21:13.848728169Z",
+   "value": "9.375e-01"
+  }
+ ],
+ "am_alerts": [
+  {
+   "annotations": {
+    "owner": "설비팀 (사업장별 분리 수신)",
+    "summary": "PDU pdu-b1 출력 전류 85% 초과"
+   },
+   "endsAt": "2026-11-19T09:31:58.848Z",
+   "fingerprint": "493d83c9eefa86e5",
+   "receivers": [
+    {
+     "name": "facility"
+    }
+   ],
+   "startsAt": "2026-11-19T09:21:43.848Z",
+   "status": {
+    "inhibitedBy": [],
+    "mutedBy": [],
+    "silencedBy": [],
+    "state": "active"
+   },
+   "updatedAt": "2026-11-19T09:28:02.186Z",
+   "generatorURL": "http://7a9aba061291:9090/graph?g0.expr=pdu_output_current_amperes+%2F+pdu_rated_current_amperes+%3E+0.85&g0.tab=1",
+   "labels": {
+    "alertname": "PduOverCurrent",
+    "cluster": "power-lab",
+    "instance": "pdu-b1",
+    "job": "pdu",
+    "severity": "warning",
+    "site": "B",
+    "team": "facility"
+   }
+  },
+  {
+   "annotations": {
+    "owner": "설비팀 (사업장별 분리 수신)",
+    "summary": "PDU pdu-a1 출력 전류 85% 초과"
+   },
+   "endsAt": "2026-11-19T09:31:58.848Z",
+   "fingerprint": "58d11bf86acc2343",
+   "receivers": [
+    {
+     "name": "facility"
+    }
+   ],
+   "startsAt": "2026-11-19T09:21:43.848Z",
+   "status": {
+    "inhibitedBy": [],
+    "mutedBy": [],
+    "silencedBy": [],
+    "state": "active"
+   },
+   "updatedAt": "2026-11-19T09:28:02.186Z",
+   "generatorURL": "http://7a9aba061291:9090/graph?g0.expr=pdu_output_current_amperes+%2F+pdu_rated_current_amperes+%3E+0.85&g0.tab=1",
+   "labels": {
+    "alertname": "PduOverCurrent",
+    "cluster": "power-lab",
+    "instance": "pdu-a1",
+    "job": "pdu",
+    "severity": "warning",
+    "site": "A",
+    "team": "facility"
+   }
+  },
+  {
+   "annotations": {
+    "owner": "해당 사업장 전기팀",
+    "summary": "UPS UPS-A1 배터리 잔량 20% 미만"
+   },
+   "endsAt": "2026-11-19T09:31:58.848Z",
+   "fingerprint": "7b930752eb9f4fb2",
+   "receivers": [
+    {
+     "name": "electrical-A"
+    }
+   ],
+   "startsAt": "2026-11-19T09:21:43.848Z",
+   "status": {
+    "inhibitedBy": [],
+    "mutedBy": [],
+    "silencedBy": [],
+    "state": "active"
+   },
+   "updatedAt": "2026-11-19T09:28:02.185Z",
+   "generatorURL": "http://7a9aba061291:9090/graph?g0.expr=ups_battery_charge_percent+%3C+20&g0.tab=1",
+   "labels": {
+    "alertname": "UpsBatteryLow",
+    "cluster": "power-lab",
+    "equipment_id": "UPS-A1",
+    "instance": "power-sim:8900",
+    "job": "ups",
+    "severity": "critical",
+    "site": "A",
+    "team": "electrical-A"
+   }
+  },
+  {
+   "annotations": {
+    "owner": "A사업장 전기팀",
+    "summary": "분전반 PNL-A1 L1상 부하율 90% 초과"
+   },
+   "endsAt": "2026-11-19T09:32:13.848Z",
+   "fingerprint": "7c807a3dac43d7dc",
+   "receivers": [
+    {
+     "name": "electrical-A"
+    }
+   ],
+   "startsAt": "2026-11-19T09:23:13.848Z",
+   "status": {
+    "inhibitedBy": [],
+    "mutedBy": [],
+    "silencedBy": [],
+    "state": "active"
+   },
+   "updatedAt": "2026-11-19T09:28:17.186Z",
+   "generatorURL": "http://7a9aba061291:9090/graph?g0.expr=panel_current_amperes%7Bsite%3D%22A%22%7D+%2F+on+%28equipment_id%2C+phase%29+group_left+%28%29+panel_rated_current_amperes+%3E+0.9&g0.tab=1",
+   "labels": {
+    "alertname": "PanelOverload",
+    "cluster": "power-lab",
+    "equipment_id": "PNL-A1",
+    "instance": "power-sim:8900",
+    "job": "panel",
+    "phase": "L1",
+    "severity": "warning",
+    "site": "A",
+    "team": "electrical-A"
+   }
+  }
+ ],
+ "delivered": [
+  {
+   "receiver": "facility",
+   "groupLabels": {
+    "alertname": "PduOverCurrent",
+    "site": "A"
+   },
+   "alerts": [
+    {
+     "status": "firing",
+     "labels": {
+      "alertname": "PduOverCurrent",
+      "cluster": "power-lab",
+      "instance": "pdu-a1",
+      "job": "pdu",
+      "severity": "warning",
+      "site": "A",
+      "team": "facility"
+     },
+     "startsAt": "2026-11-19T09:21:43.848Z"
+    }
+   ],
+   "received_at": "2026-11-19T09:27:33Z"
+  },
+  {
+   "receiver": "facility",
+   "groupLabels": {
+    "alertname": "PduOverCurrent",
+    "site": "B"
+   },
+   "alerts": [
+    {
+     "status": "firing",
+     "labels": {
+      "alertname": "PduOverCurrent",
+      "cluster": "power-lab",
+      "instance": "pdu-b1",
+      "job": "pdu",
+      "severity": "warning",
+      "site": "B",
+      "team": "facility"
+     },
+     "startsAt": "2026-11-19T09:21:43.848Z"
+    }
+   ],
+   "received_at": "2026-11-19T09:27:33Z"
+  },
+  {
+   "receiver": "electrical-A",
+   "groupLabels": {
+    "alertname": "UpsBatteryLow",
+    "site": "A"
+   },
+   "alerts": [
+    {
+     "status": "firing",
+     "labels": {
+      "alertname": "UpsBatteryLow",
+      "cluster": "power-lab",
+      "equipment_id": "UPS-A1",
+      "instance": "power-sim:8900",
+      "job": "ups",
+      "severity": "critical",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     "startsAt": "2026-11-19T09:21:43.848Z"
+    }
+   ],
+   "received_at": "2026-11-19T09:27:33Z"
+  },
+  {
+   "receiver": "electrical-A",
+   "groupLabels": {
+    "alertname": "PanelOverload",
+    "site": "A"
+   },
+   "alerts": [
+    {
+     "status": "firing",
+     "labels": {
+      "alertname": "PanelOverload",
+      "cluster": "power-lab",
+      "equipment_id": "PNL-A1",
+      "instance": "power-sim:8900",
+      "job": "panel",
+      "phase": "L1",
+      "severity": "warning",
+      "site": "A",
+      "team": "electrical-A"
+     },
+     "startsAt": "2026-11-19T09:23:13.848Z"
+    }
+   ],
+   "received_at": "2026-11-19T09:27:53Z"
+  }
+ ],
+ "external_labels": {
+  "cluster": "power-lab"
+ },
+ "prometheus_yml": "# 변경 전 기준 설정\nglobal:\n  scrape_interval: 15s\n  evaluation_interval: 15s\n  external_labels:\n    cluster: power-lab\n\nrule_files:\n  - /etc/prometheus/rules/*.yml\n\nalerting:\n  alertmanagers:\n    - static_configs:\n        - targets: [alertmanager:9093]\n\nscrape_configs:\n  # UPS: 설비가 소속 팀(team)을 스스로 적어 게시한다. 수집 설정은 수집 관리 조직을 같은 이름 team으로 붙인다.\n  - job_name: ups\n    metrics_path: /metrics/ups\n    honor_labels: true\n    static_configs:\n      - targets: [power-sim:8900]\n        labels: {team: central-IT}\n\n  # 분전반: 상별 전류와 정격전류\n  - job_name: panel\n    metrics_path: /metrics/panel\n    static_configs:\n      - targets: [power-sim:8900]\n\n  # PDU: SNMP exporter와 같은 multi-target 방식. 장비 주소를 target 매개변수로 넘긴다.\n  - job_name: pdu\n    metrics_path: /snmp\n    static_configs:\n      - targets: [pdu-a1, pdu-a2]\n        labels: {site: A, team: facility}\n      - targets: [pdu-b1]\n        labels: {site: B, team: facility}\n    relabel_configs:\n      - source_labels: [__address__]\n        target_label: __param_target\n      - source_labels: [__param_target]\n        target_label: instance\n      - target_label: __address__\n        replacement: power-sim:8900\n\n  - job_name: recorder\n    static_configs:\n      - targets: [recorder:5001]\n",
+ "alertmanager_yml": "# 모든 수신처는 실제 메신저가 아닌 기록기(recorder)로 보낸다.\nroute:\n  receiver: central-IT\n  group_by: [alertname, site]\n  group_wait: 10s\n  group_interval: 30s\n  repeat_interval: 1m\n  routes:\n    - matchers: ['team=\"electrical-A\"']\n      receiver: electrical-A\n    - matchers: ['team=\"electrical-B\"']\n      receiver: electrical-B\n    - matchers: ['team=\"facility\"']\n      receiver: facility\n    - matchers: ['team=\"central-IT\"']\n      receiver: central-IT\n\nreceivers:\n  - name: electrical-A\n    webhook_configs: [{url: http://recorder:5001/hook/electrical-A, send_resolved: true}]\n  - name: electrical-B\n    webhook_configs: [{url: http://recorder:5001/hook/electrical-B, send_resolved: true}]\n  - name: facility\n    webhook_configs: [{url: http://recorder:5001/hook/facility, send_resolved: true}]\n  - name: central-IT\n    webhook_configs: [{url: http://recorder:5001/hook/central-IT, send_resolved: true}]\n"
+}

@@ -1,0 +1,23 @@
+$ python alertlens.py diff s2_before s2_after --title "S2 UPS honor_labels change" --out reports/s2.html
+alertlens diff s2_before -> s2_after
+  before 2026-11-19T18:28:28   after 2026-11-19T18:30:59
+
+config diff (prometheus.yml):
+  -    honor_labels: true
+  +    honor_labels: false
+
+[UpsBatteryLow] link=alertname+equipment_id  targets: 1→1
+  first observed stage : 수집
+  series  ups_battery_charge_percent  2 -> 2
+          exported_team: - -> {electrical-A:1, electrical-B:1}
+          team: {electrical-A:1, electrical-B:1} -> {central-IT:2}
+  alert   UPS-A1  exported_team: - -> electrical-A  team: electrical-A -> central-IT
+  route   UPS-A1  electrical-A -> central-IT
+  groups  electrical-A | alertname=UpsBatteryLow,site=A [UPS-A1]
+       -> central-IT | alertname=UpsBatteryLow,site=A [UPS-A1]
+  ! 수신처 변경: UPS-A1: 기대 수신처 electrical-A → 실제 central-IT
+
+[PanelOverload] no change (1→1)
+[PduOverCurrent] no change (1→1 ×2)
+summary: 1 of 3 rules changed, 1 defect candidate(s)
+report written: reports/s2.html

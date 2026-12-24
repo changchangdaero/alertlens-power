@@ -1,0 +1,5 @@
+# 변경 전후 대상 연결 키 (경보 이름은 기본 포함). 변경으로 바뀌지 않는다고 가정하는 라벨.
+link_keys:
+  UpsBatteryLow: [equipment_id]
+  PanelOverload: [equipment_id, phase]
+  PduOverCurrent: [instance]

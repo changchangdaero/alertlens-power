@@ -1,0 +1,30 @@
+$ python alertlens.py diff s1_before s1_after --title "S1 panel label rename" --out reports/s1.html
+alertlens diff s1_before -> s1_after
+  before 2026-11-19T19:01:40   after 2026-11-19T19:06:40
+
+config diff (prometheus.yml):
+  +    metric_relabel_configs:
+  +      - source_labels: [site]
+  +        target_label: location
+  +      - regex: site
+  +        action: labeldrop
+
+[PanelOverload] link=alertname+equipment_id,phase  targets: 1→0 소멸
+  first observed stage : 수집
+  series  panel_current_amperes{site="A"}  3 -> 0
+          equipment_id: {PNL-A1:3} -> -
+          instance: {power-sim:8900:3} -> -
+          phase: {L1:1, L2:1, L3:1} -> -
+          site: {A:3} -> -
+          team: {electrical-A:3} -> -
+  series  panel_rated_current_amperes  4 -> 4
+          site: {A:3, B:1} -> -
+  alert   PNL-A1/L1  missing after change
+  groups  electrical-A | alertname=PanelOverload,site=A [PNL-A1/L1]
+       -> 
+  ! 경보 미발생: PNL-A1/L1: 같은 이상 입력에서 경보가 생성되지 않음 (선택자 panel_current_amperes{site="A"} 의 시계열 수가 0이 됨 → 선택자 단절 후보)
+
+[PduOverCurrent] no change (1→1 ×2)
+[UpsBatteryLow] no change (1→1)
+summary: 1 of 3 rules changed, 1 defect candidate(s)
+report written: reports/s1.html

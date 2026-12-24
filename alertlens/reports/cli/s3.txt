@@ -1,0 +1,31 @@
+$ python alertlens.py diff s3_before s3_after --title "S3 drop site before send" --out reports/s3.html
+alertlens diff s3_before -> s3_after
+  before 2026-11-19T18:51:38   after 2026-11-19T18:56:39
+
+config diff (prometheus.yml):
+  +  alert_relabel_configs:
+  +    - regex: site
+  +      action: labeldrop
+
+[PanelOverload] link=alertname+equipment_id,phase  targets: 1→1
+  first observed stage : 보내기 직전
+  alert   PNL-A1/L1  site: A -> -
+  groups  electrical-A | alertname=PanelOverload,site=A [PNL-A1/L1]
+       -> electrical-A | alertname=PanelOverload,site= [PNL-A1/L1]
+
+[PduOverCurrent] link=alertname+instance  targets: 1→1 ×2
+  first observed stage : 보내기 직전
+  alert   pdu-a1  site: A -> -
+  alert   pdu-b1  site: B -> -
+  groups  facility | alertname=PduOverCurrent,site=A [pdu-a1] | facility | alertname=PduOverCurrent,site=B [pdu-b1]
+       -> facility | alertname=PduOverCurrent,site= [pdu-a1,pdu-b1]
+  ! 묶음 병합: 서로 다른 site(A, B)의 경보가 한 알림 묶음으로 합쳐짐: facility | alertname=PduOverCurrent,site=
+
+[UpsBatteryLow] link=alertname+equipment_id  targets: 1→1
+  first observed stage : 보내기 직전
+  alert   UPS-A1  site: A -> -
+  groups  electrical-A | alertname=UpsBatteryLow,site=A [UPS-A1]
+       -> electrical-A | alertname=UpsBatteryLow,site= [UPS-A1]
+
+summary: 3 of 3 rules changed, 1 defect candidate(s)
+report written: reports/s3.html
